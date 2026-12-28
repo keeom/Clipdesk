@@ -83,7 +83,7 @@ function renderAccount(root, { user, entitlements, authConfig }) {
 
     const note = document.createElement("p");
     note.className = "account-note";
-    note.textContent = "Cuenta Leviatan (opcional). Los videos quedan solo en tu PC.";
+    note.textContent = "Cuenta KeeOm (opcional). Los videos quedan solo en tu PC.";
     menu.appendChild(note);
 
     if (authConfig?.google) {

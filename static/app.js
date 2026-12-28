@@ -28,7 +28,7 @@ const state = {
   output: "",
   outputHint: "",
   suggestions: [],
-  pixdeskUrl: "http://127.0.0.1:5173",
+  keeakshaUrl: "http://127.0.0.1:5173",
 };
 
 function fileHref(name, output) {
@@ -46,8 +46,8 @@ function isVideoName(name) {
   return dot >= 0 && VIDEO_EXT.has(lower.slice(dot));
 }
 
-function pixdeskHref(name, output) {
-  const base = state.pixdeskUrl || "http://127.0.0.1:5173";
+function keeakshaHref(name, output) {
+  const base = state.keeakshaUrl || "http://127.0.0.1:5173";
   const url = new URL("/video", base.endsWith("/") ? base : `${base}/`);
   url.searchParams.set("from", "clipdesk");
   url.searchParams.set("name", name);
@@ -55,15 +55,15 @@ function pixdeskHref(name, output) {
   return url.toString();
 }
 
-function appendPixdeskButton(parent, name, output) {
+function appendKeeAkshaButton(parent, name, output) {
   if (!isVideoName(name)) return;
   const btn = document.createElement("a");
-  btn.className = "pixdesk-link";
-  btn.href = pixdeskHref(name, output);
+  btn.className = "keeaksha-link";
+  btn.href = keeakshaHref(name, output);
   btn.target = "_blank";
   btn.rel = "noopener";
-  btn.textContent = "Abrir en Pixdesk";
-  btn.title = "Send this clip to Pixdesk Video editor";
+  btn.textContent = "Abrir en KeeAksha";
+  btn.title = "Send this clip to KeeAksha Video editor";
   parent.appendChild(btn);
 }
 
@@ -213,7 +213,7 @@ function renderFiles(files) {
     size.textContent = file.size_label;
     main.append(link, size);
     item.appendChild(main);
-    appendPixdeskButton(item, file.name, state.output);
+    appendKeeAkshaButton(item, file.name, state.output);
     fileList.appendChild(item);
   }
 }
@@ -272,7 +272,7 @@ function renderJobs(jobs) {
         link.href = fileHref(file.name, job.output || state.output);
         link.textContent = `Abrir ${file.name}`;
         row.appendChild(link);
-        appendPixdeskButton(row, file.name, job.output || state.output);
+        appendKeeAkshaButton(row, file.name, job.output || state.output);
         list.appendChild(row);
       }
       card.appendChild(list);
@@ -430,7 +430,7 @@ async function boot() {
     }
     renderQualities(data.qualities || []);
     state.suggestions = data.suggestions || [];
-    if (data.pixdesk_url) state.pixdeskUrl = data.pixdesk_url;
+    if (data.keeaksha_url) state.keeakshaUrl = data.keeaksha_url;
     if (data.auth_url) window.__LEVIATAN_AUTH_URL__ = data.auth_url;
     renderDestinations();
     const saved = data.docker ? "" : window.localStorage.getItem("ydl-output");

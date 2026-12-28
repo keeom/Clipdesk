@@ -621,7 +621,7 @@ button:active { transform: translateY(1px); }
 
 .file-row a:hover { color: #c7d2fe; }
 
-.pixdesk-link {
+.keeaksha-link {
   flex-shrink: 0;
   font-size: 0.78rem !important;
   font-weight: 600 !important;
@@ -633,7 +633,7 @@ button:active { transform: translateY(1px); }
   white-space: nowrap;
 }
 
-.pixdesk-link:hover {
+.keeaksha-link:hover {
   color: #e0e7ff !important;
   border-color: rgba(224, 231, 255, 0.55);
   background: rgba(99, 102, 241, 0.12);
