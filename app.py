@@ -567,7 +567,7 @@ def auth_callback():
 @app.get("/api/meta")
 def meta():
     default = OUTPUT_DIR.resolve()
-    # PIXDESK_URL is the name used before the app became KeeAksha.
+    # PIXDESK_URL is the name used before the app became KeeFrame.
     keeaksha = (os.environ.get("KEEAKSHA_URL") or os.environ.get("PIXDESK_URL") or "").strip().rstrip("/")
     return jsonify(
         {

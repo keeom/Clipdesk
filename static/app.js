@@ -62,8 +62,8 @@ function appendKeeAkshaButton(parent, name, output) {
   btn.href = keeakshaHref(name, output);
   btn.target = "_blank";
   btn.rel = "noopener";
-  btn.textContent = "Abrir en KeeAksha";
-  btn.title = "Send this clip to KeeAksha Video editor";
+  btn.textContent = "Abrir en KeeFrame";
+  btn.title = "Send this clip to KeeFrame Video editor";
   parent.appendChild(btn);
 }
 

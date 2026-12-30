@@ -23,7 +23,7 @@ Creators often need a clean local copy of a clip before it hits the timeline. Cl
 - Run it in Docker or on your machine
 - Optional CLI for scripts and batch jobs
 
-Files stay on your computer. Optional KeeOm Google sign-in (shared with KeeAksha) is for prefs / future Pro — downloads never leave the machine.
+Files stay on your computer. Optional KeeOm Google sign-in (shared with KeeFrame) is for prefs / future Pro — downloads never leave the machine.
 
 ## Features
 
@@ -32,7 +32,7 @@ Files stay on your computer. Optional KeeOm Google sign-in (shared with KeeAksha
 - Playlist support
 - Docker-ready with a bind-mounted downloads folder
 - On WSL/Windows: pick a destination folder with the native Explorer dialog
-- **Open in KeeAksha**: send a downloaded video straight to the KeeAksha video editor
+- **Open in KeeFrame**: send a downloaded video straight to the KeeFrame video editor
 - **KeeOm account** (optional): Google via `LEVIATAN_AUTH_URL` (`http://127.0.0.1:8790`)
 - CLI for power users and automation
 - ffmpeg and Deno are handled for you (no system install required in most setups)
@@ -120,7 +120,7 @@ First run creates `.venv`, installs dependencies, and downloads Deno into `.tool
 | `PORT` | `8765` | HTTP port |
 | `DOWNLOAD_DIR` | `./descargas` | Output folder |
 | `DOCKER` | auto | Set `1` to force Docker mode (no Windows folder picker) |
-| `KEEAKSHA_URL` | `http://127.0.0.1:5173` | Where “Abrir en KeeAksha” opens (Vite UI in dev) |
+| `KEEAKSHA_URL` | `http://127.0.0.1:5173` | Where “Abrir en KeeFrame” opens (Vite UI in dev) |
 | `LEVIATAN_AUTH_URL` | `http://127.0.0.1:8790` | Shared KeeOm Google login / Pro entitlements |
 
 ```bash
